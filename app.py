@@ -28,47 +28,42 @@ library = get_library_service()
 st.markdown(
     """
     <style>
-    /* Main application */
-    .stApp {
-        background-color: #0E1117;
-    }
-
-    /* Main content width and spacing */
+    /* Main content */
     .block-container {
         padding-top: 2rem;
         padding-bottom: 2rem;
     }
 
-    /* Headings */
-    h1 {
-        color: #F1F5F9 !important;
-        font-weight: 700 !important;
+    /* Theme-aware headings */
+    h1, h2, h3, h4 {
+        color: var(--text-color) !important;
+        font-weight: 650 !important;
     }
 
-    h2, h3 {
-        color: #E2E8F0 !important;
-    }
-
-    /* Sidebar */
+    /* Theme-aware sidebar */
     [data-testid="stSidebar"] {
-        background-color: #161B22;
-        border-right: 1px solid #30363D;
+        border-right: 1px solid var(--border-color);
+    }
+
+    [data-testid="stSidebar"] * {
+        color: inherit;
     }
 
     /* Metric cards */
     [data-testid="stMetric"] {
-        background-color: #1C2330;
-        border: 1px solid #303B4B;
+        background: var(--secondary-background-color);
+        border: 1px solid var(--border-color);
         padding: 18px;
         border-radius: 12px;
     }
 
     [data-testid="stMetricLabel"] {
-        color: #A8B3C2;
+        color: var(--text-color) !important;
+        opacity: 0.85;
     }
 
     [data-testid="stMetricValue"] {
-        color: #F8FAFC;
+        color: var(--text-color) !important;
     }
 
     /* Buttons */
@@ -80,12 +75,6 @@ st.markdown(
         transition: all 0.2s ease;
     }
 
-    .stButton > button:hover,
-    .stFormSubmitButton > button:hover {
-        border-color: #60A5FA;
-        color: #60A5FA;
-    }
-
     /* Tabs */
     .stTabs [data-baseweb="tab"] {
         font-weight: 600;
@@ -93,25 +82,21 @@ st.markdown(
 
     /* Tables */
     [data-testid="stDataFrame"] {
-        border: 1px solid #30363D;
+        border: 1px solid var(--border-color);
         border-radius: 10px;
         overflow: hidden;
     }
 
-    /* Input fields */
-    input, textarea {
-        border-radius: 8px !important;
-    }
-
-    /* Alert boxes */
+    /* Alerts */
     [data-testid="stAlert"] {
         border-radius: 10px;
     }
 
     /* Dividers */
     hr {
-        border-color: #30363D;
+        border-color: var(--border-color);
     }
+
     </style>
     """,
     unsafe_allow_html=True
@@ -152,7 +137,7 @@ def run_action(action, success_message):
 
 # -------------------- SIDEBAR --------------------
 
-st.sidebar.title("📚 Library Manager")
+st.sidebar.title("Library Manager")
 st.sidebar.caption("Library Management System")
 st.sidebar.divider()
 
@@ -175,7 +160,7 @@ st.sidebar.caption("Python • SQLite • Streamlit")
 
 if page == "Dashboard":
 
-    st.title("📚 Library Management System")
+    st.title("Library Management System")
     st.subheader("Dashboard")
     st.caption("Overview of library inventory and lending activity.")
 
@@ -231,7 +216,7 @@ if page == "Dashboard":
             book_data.to_csv(csv_buffer, index=False)
 
             st.download_button(
-                label="📥 Download Inventory Report (CSV)",
+                label="Download Inventory Report (CSV)",
                 data=csv_buffer.getvalue(),
                 file_name="library_inventory_report.csv",
                 mime="text/csv",
@@ -275,7 +260,7 @@ if page == "Dashboard":
 
 elif page == "Books":
 
-    st.title("📖 Book Management")
+    st.title("Book Management")
     st.caption("Manage the library's book inventory.")
 
     tab1, tab2, tab3 = st.tabs(
@@ -483,7 +468,7 @@ elif page == "Books":
 
 elif page == "Members":
 
-    st.title("👥 Member Management")
+    st.title("Member Management")
     st.caption("Register and manage library members.")
 
     tab1, tab2, tab3 = st.tabs(
@@ -630,7 +615,7 @@ elif page == "Members":
 
 elif page == "Issue / Return":
 
-    st.title("🔄 Issue & Return Books")
+    st.title("Issue & Return Books")
     st.caption("Manage lending and book returns.")
 
     tab1, tab2 = st.tabs(["Issue a Book", "Return a Book"])
@@ -754,7 +739,7 @@ elif page == "Issue / Return":
 
 elif page == "Transactions":
 
-    st.title("📋 Transaction History")
+    st.title("Transaction History")
     st.caption("Review all book lending and return records.")
 
     try:
@@ -798,7 +783,7 @@ elif page == "Transactions":
 
 elif page == "Overdue Books":
 
-    st.title("⏰ Overdue Books")
+    st.title("Overdue Books")
     st.caption("Books that have passed their due date and remain unreturned.")
 
     try:
@@ -820,7 +805,6 @@ elif page == "Overdue Books":
     except Exception as e:
         show_error(e)
 
-
 # -------------------- FOOTER --------------------
 
 st.sidebar.divider()
@@ -828,13 +812,13 @@ st.sidebar.divider()
 st.sidebar.markdown(
     """
     <div style="text-align:center; padding:10px 0;">
-        <p style="font-weight:600; color:#E2E8F0;">
-            📚 Library Management System
+        <p style="font-weight:600;">
+            Library Management System
         </p>
-        <p style="font-size:12px; color:#94A3B8;">
+        <p style="font-size:12px;">
             Python • SQLite • Streamlit
         </p>
-        <p style="font-size:12px; color:#64748B;">
+        <p style="font-size:12px;">
             Inventory & Lending Management
         </p>
     </div>
