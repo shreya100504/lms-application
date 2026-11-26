@@ -1,0 +1,12 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# *
+# .venv/
+# library.db
+# .streamlit/secrets.toml
+# .DS_Store
+
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
