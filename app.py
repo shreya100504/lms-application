@@ -6,19 +6,24 @@ import pandas as pd
 import streamlit as st
 
 from services import LibraryService
+from seed_data import main as seed_library_data
 
 # -------------------- CONFIGURATION --------------------
 
 st.set_page_config(
     page_title="Library Management System",
-    page_icon="📚",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 @st.cache_resource
 def get_library_service():
-    return LibraryService()
+    service = LibraryService()
+
+    # Initialize the database and load sample records.
+    seed_library_data()
+
+    return service
 
 
 library = get_library_service()
