@@ -4,125 +4,174 @@ An intermediate-level library management application built using Python, SQLite 
 
 ## Live Application
 
-https://digital-lms.streamlit.app/
+[**View Live Application**](https://digital-lms.streamlit.app/)
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Book Management
+![Book Management](screenshots/books.png)
+
+### Member Management
+![Member Management](screenshots/members.png)
+
+### Issue and Return
+![Issue and Return](screenshots/issue-return.png)
+
+### Transaction History
+![Transaction History](screenshots/transactions.png)
+
+### Overdue Books
+![Overdue Books](screenshots/overdue-books.png)
 
 ## Features
 
-Book Management
+### 1. Book Management
 - Add new book records.
-- Search books by relevant details.
-- Update book information.
+- Search books using relevant details.
+- Update existing book information.
 - Remove book records when permitted.
 - Track total and available book copies.
 
-Member Management
-- Register library members.
+### 2. Member Management
+- Register new library members.
 - Manage member information.
 - Search and update member records.
-- Validate member inputs.
+- Validate member input details.
 
-Book Lending and Returns
+### 3. Book Lending and Returns
 - Issue books to registered members.
 - Track issue dates and due dates.
 - Process book returns.
 - Maintain lending transaction records.
-- Update book availability during lending and return operations.
+- Automatically update book availability during issue and return operations.
 
-Transaction History
+### 4. Transaction History
 - View lending and return records.
 - Review transaction details.
-- Track book and member information associated with transactions.
+- Track associated book and member information.
 
-Overdue Monitoring
-- Identify overdue books.
-- Monitor lending records against due dates.
+### 5. Overdue Monitoring
+- Identify books that have passed their due dates.
+- Monitor active lending records.
+- Track overdue transactions.
 
-Dashboard and Reporting
+### 6. Dashboard and Reporting
 - View total book copies.
 - Monitor available and borrowed copies.
 - Track registered members.
-- View active loans and overdue loans.
-- Visualize inventory by category.
+- View active and overdue loans.
+- Visualize book inventory by category.
 - Export inventory records to CSV.
-
+  
 ## Technology Stack
 
-- Python
-- SQLite
-- Streamlit
-- Pandas
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language and application logic |
+| Streamlit | Interactive web interface and dashboard |
+| SQLite | Relational database for storing application records |
+| Pandas | Data handling, tabular display, and CSV export |
+| SQL | Database operations and data management |
 
 ## Project Overview
 
-The application provides a centralized interface for managing library books, members and lending operations. It uses object-oriented programming, SQLite database connectivity, CRUD operations, validation and data visualization.
+The application follows an object-oriented approach and separates the user interface, business logic, data models, and database operations.
+
+It implements CRUD (Create, Read, Update, Delete) operations, input validation, relational database management, and lending workflows.
+
+The system also maintains book availability automatically when books are issued or returned.
 
 ## System Architecture
 
-The application follows a layered structure separating the user interface, business logic, data models and database operations.
+The application follows a layered architecture to separate different responsibilities.
 
+```mermaid
 flowchart TD
     A[Streamlit User Interface] --> B[Service Layer]
     B --> C[Data Models]
     B --> D[Database Layer]
-    D --> E[(SQLite Database)]
+    B --> E[Validation and Business Logic]
+    D --> F[(SQLite Database)]
+    A --> G[Dashboard and Reports]
+```
 
-    A --> F[Dashboard and Reports]
-    B --> G[Validation and Business Logic]
+### Architecture Components
 
-Architecture Components
-
-- Presentation Layer: Streamlit interface for user interactions, forms, tables, dashboard metrics and reporting.
-
-- Service Layer: Handles application operations, business rules, book and member workflows, lending and return operations.
-
-- Model Layer: Represents application entities such as books, members and lending transactions.
-
-- Database Layer: Handles database connectivity and SQL operations.
-
-- SQLite: Stores application records locally using a relational database.
+- **Presentation Layer:** Streamlit interface for user interactions, forms, tables, dashboard metrics, and reports.
+- **Service Layer:** Handles application operations, business rules, book and member management, lending, and return workflows.
+- **Model Layer:** Represents application entities such as books, members, and transactions.
+- **Database Layer:** Manages database connectivity, table creation, and SQL operations.
+- **SQLite Database:** Stores application records in a relational database.
 
 ## Project Structure
 
-LibraryManagementSystem/
+```text
+lms-application/
 │
 ├── app.py
 ├── database.py
 ├── models.py
 ├── services.py
-├── test_services.py
+├── seed_data.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
 └── screenshots/
     ├── dashboard.png
-    ├── inventory.png
     ├── books.png
     ├── members.png
     ├── issue-return.png
-    └── transactions.png
+    ├── transactions.png
+    └── overdue-books.png
+```
 
 ## Run Locally
 
-1. Clone the repository: 
- 
-  `git clone https://github.com/shreya100504/lms-application.git`
-  
-2. Navigate to the project directory
- 
-  `cd lms-application`
-  
-3. Create and activate a virtual environment.
-4. Install dependencies:
+### 1. Clone the Repository
 
-   `pip install -r requirements.txt`
+```bash
+git clone https://github.com/shreya100504/lms-application.git
+```
 
-5. Run the application:
+### 2. Navigate to the Project Directory
 
-   `streamlit run app.py`
+```bash
+cd lms-application
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Run the Application
+
+```bash
+streamlit run app.py
+```
 
 The application will open in your browser, typically at:
 
-  http://localhost:8501
+[**http://localhost:8501**](http://localhost:8501)
 
 ## Future Enhancements
 
@@ -134,6 +183,8 @@ The application will open in your browser, typically at:
 - Migration to a managed database for production deployment.
 - Automated test coverage for application workflows.
 
-## Developed With
+## Developer
 
-Python | SQLite | Streamlit
+**Shreya Gupta**
+
+[GitHub](https://github.com/shreya100504) | [Live Application](https://digital-lms.streamlit.app/)
